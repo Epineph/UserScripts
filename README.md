@@ -1,5 +1,41 @@
 # UserScripts
 
+## Find large files
+
+[`large-files.py`](large-files.py) scans your home directory for files of at
+least **100 MiB**, including hidden files and Git-ignored build products.
+The Rich table shows the largest 25 paths. Each run saves every match, largest
+first, in a dated CSV under `~/Documents/storage-reports/`.
+
+```bash
+# Scan your home directory with the defaults.
+./large-files.py
+
+# Screen each immediate repository before looking for files of at least 250 MiB.
+./large-files.py ~/repos --prune-depth 1 --min-size 250MiB
+
+# Save the CSV quietly, or print every match for a smaller search.
+./large-files.py --quiet
+./large-files.py ~/Videos --min-size 1GiB --top 0
+
+# Choose another report folder or see all options.
+./large-files.py ~/Downloads --output-dir ~/Documents/download-reports
+./large-files.py --help
+```
+
+By default, `fd` walks the tree once and filters by file size. With
+`--prune-depth 1`, GNU `du` first measures each immediate folder in apparent
+bytes. Only folders large enough to hold a match receive a second scan.
+Depth 2 applies the same rule to grandchildren. Qualifying files above the
+chosen depth are included. Both modes stay on the starting filesystem unless
+you pass `--cross-filesystems`.
+
+The CSV gives the full path, top-level folder, apparent size, allocated bytes,
+and hard-link count. Sparse files can occupy less disk space than their
+apparent size. Each hard-link path has a row. With reported access errors,
+the filename ends in `-partial.csv` and the command exits with status 1.
+The Arch packages are `fd`, `python-rich`, and `coreutils`.
+
 ## Find and encrypt files: `find-encrypt.sh`
 
 [`find-encrypt.sh`](find-encrypt.sh) finds files across multiple paths, filters
