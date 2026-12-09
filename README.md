@@ -36,6 +36,22 @@ apparent size. Each hard-link path has a row. With reported access errors,
 the filename ends in `-partial.csv` and the command exits with status 1.
 The Arch packages are `fd`, `python-rich`, and `coreutils`.
 
+## Repository layout
+
+- `useful_scripts/` contains the flat collection intended for installation with
+  `./save-scripts.sh useful_scripts/*`. The installer removes each file's final
+  extension and copies it to `/usr/local/bin`; keep those resulting command
+  names unique. Differing files already at the destination trigger a review
+  prompt.
+- `docs/` contains guides, and `tests/` contains automated tests.
+- `py-scripts/`, `sh-scripts/`, and `powershell_scripts/` group scripts by
+  language. Other focused collections include `building_scripts/`,
+  `disk-manipulation/`, `file_transfer_scripts/`, `git_scripts/`,
+  `hypr_scripts/`, `install_scripts/`, and `lvm_scripts/`.
+- Standalone utilities remain at the repository root to avoid changing their
+  existing invocation paths. Older variants and personal reference files are
+  retained unless they are clearly generated or redundant.
+
 ## Find and encrypt files: `find-encrypt.sh`
 
 [`find-encrypt.sh`](find-encrypt.sh) finds files across multiple paths, filters
