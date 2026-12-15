@@ -1,5 +1,25 @@
 # Current project context
 
+## Encrypted disk and SSH backups, 2026-12-14
+
+- `7z-encrypt.sh` stages and verifies fresh encrypted archives. It accepts
+  normal 7-Zip compression switches, presets and levels 0-9. A mounted device
+  resolves to a destination directory. Split archives publish as a directory.
+- The SSH receiver verifies SHA-256 and confirms publication. Pruning needs
+  both flags, verified SSH delivery and two exact confirmations. The
+  `libexec/7z-prune-sources.py` helper checks the archive filename list and
+  source identities before removing selected files and empty directories.
+- The Arch 7zip fallback prints the package command and prompts before
+  installing when it can reach the repository. Local shortcuts in
+  `~/.local/bin` point to `7z-encrypt.sh` and the manual formatter `ruff2.sh`.
+- Validation used real 7-Zip fixtures and isolated SSH and installer stubs,
+  including denied or failed transfers and pruning confirmations. A live LAN
+  SSH test matched SHA-256 and restored the downloaded sample byte for byte.
+  A mounted USB partition also passed the device-output and restore test.
+  Both test archives were removed. Ran Bash syntax, ShellCheck, shfmt, Black,
+  isolated Ruff and the 67 existing find-encrypt tests. The backup plan is in
+  `~/Markdown-Documents/backup-plan.md`.
+
 ## File encryption wrapper, 2026-11-14
 
 - Added `find-encrypt.sh`, `docs/find-encrypt.md`, and focused pytest coverage.
