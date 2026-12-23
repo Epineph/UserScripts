@@ -52,6 +52,27 @@ The Arch packages are `fd`, `python-rich`, and `coreutils`.
   existing invocation paths. Older variants and personal reference files are
   retained unless they are clearly generated or redundant.
 
+## Arch maintenance
+
+[`arch-maintenance.sh`](arch-maintenance.sh) runs `gen-mirror`, both `yay`
+passes, `mkinitcpio -P` for all presets, and `grub-mkconfig`. Run it as your
+regular user from a terminal. Each command's output stays visible, and the
+script prints the exit status after each step. A nonzero status stops the
+sequence. Use `--retry-failed` to retry the same step at the terminal.
+
+```bash
+./arch-maintenance.sh --dry-run --reboot  # Preview the commands
+./arch-maintenance.sh                    # Run maintenance and stay running
+./arch-maintenance.sh --retry-failed     # Offer to retry if a step fails
+./arch-maintenance.sh --reboot           # Ask in a Wayland notification
+./arch-maintenance.sh --force            # Restart automatically after success
+```
+
+Both restart options require all five steps to succeed. With `--reboot`,
+choose **Restart now** within two minutes. Dismissing or ignoring the
+notification keeps the machine running. The prompt requires `notify-send`
+and a desktop notification daemon that supports actions.
+
 ## Find and encrypt files: `find-encrypt.sh`
 
 [`find-encrypt.sh`](find-encrypt.sh) finds files across multiple paths, filters
