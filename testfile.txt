@@ -1,0 +1,4 @@
+"/home/heini/backup.7z" "Documents/zshrc-conf-2026-12-10.7z" "/home/heini/Documents/hypr-conf-2026-11-26.7z" 
+"/home/heini//custom-man-zshrc.7z"
+"/home/heini/Documents/zsh_profile.7z"
+"/home/heini/repos/CMake/Tests/RunCMake/CommandLineTar/7z/home/heini/repos/CMake/Tests/RunCMake/CommandLineTar/7zip-arm64-bcj.7z"
