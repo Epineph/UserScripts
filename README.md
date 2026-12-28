@@ -1,5 +1,41 @@
 # UserScripts
 
+## Download the latest source release
+
+[`git-tarball.py`](git-tarball.py) accepts a public repository's HTTPS or SSH
+clone URL. It asks GitHub, GitLab, Gitea or Forgejo (including Codeberg) for the
+latest published release and downloads its tagged source tree with `wget` or
+`curl`. It also tries those release APIs on self-hosted servers. Release lookup
+uses Python 3.10 or later and its standard library.
+
+```bash
+# Save REPO-TAG.tar.gz in the current directory.
+./git-tarball.py --url https://github.com/cli/cli.git
+
+# Check just the source URL, then download to another directory.
+./git-tarball.py --url https://gitlab.com/gitlab-org/cli --print-url
+./git-tarball.py --url git@github.com:neovim/neovim.git -d ~/Downloads
+
+# Select the highest numeric tag for a project that publishes only tags.
+./git-tarball.py --url https://github.com/git/git.git --tags
+
+# Specify the archive layout for a self-hosted or custom server.
+./git-tarball.py --url https://git.example.org/team/tool.git --host gitlab
+./git-tarball.py --url https://git.example.org/tool.git \
+  --archive-template 'https://git.example.org/tool/snapshot/tool-{tag}.tar.gz'
+```
+
+By default, the host decides which release is latest. A missing public release
+stops the download. With `--tags`, Git lists remote tags without cloning and
+selects the highest dotted numeric version, so `v2.10` wins over `v2.9` and
+`v3.0-rc1` is excluded. Bitbucket Cloud, SourceHut and `--archive-template`
+use this tag rule automatically. The template supplies the archive location
+for servers with their own URL conventions.
+
+The script checks the gzip stream and tar header before saving the file.
+If the destination exists, the command exits with an error and keeps the file.
+Use `./git-tarball.py --help` for all options.
+
 ## Find large files
 
 [`large-files.py`](large-files.py) scans your home directory for files of at
